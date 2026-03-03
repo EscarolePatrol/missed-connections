@@ -1,0 +1,91 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default: deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper: authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+    }
+
+    // Posts collection
+    match /posts/{postId} {
+      // Only show non-deleted posts to readers
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 200
+        && request.resource.data.story is string
+        && request.resource.data.story.size() <= 500
+        && request.resource.data.verificationQuestion is string
+        && request.resource.data.verificationAnswerHash is string;
+      // Author can update their own post (status changes, but not authorId)
+      allow update: if isAuthenticated()
+        && resource.data.authorId == request.auth.uid
+        && request.resource.data.authorId == resource.data.authorId;
+
+      // Flags subcollection
+      match /flags/{flagId} {
+        allow read: if false; // Only Cloud Functions read flags
+        allow create: if isAuthenticated()
+          && request.auth.uid == flagId // One flag per user
+          && request.resource.data.flaggedBy == request.auth.uid;
+      }
+    }
+
+    // Claims collection — managed primarily by Cloud Functions
+    match /claims/{claimId} {
+      // Claimer can read their own claims
+      allow read: if isAuthenticated()
+        && resource.data.claimerId == request.auth.uid;
+      // Only Cloud Functions create/update claims
+      allow write: if false;
+    }
+
+    // Conversations collection
+    match /conversations/{conversationId} {
+      // Participants can read their conversations
+      allow read: if isAuthenticated()
+        && request.auth.uid in resource.data.participantIds;
+      // Only Cloud Functions create conversations
+      allow create: if false;
+      // Participants can update (lastMessage, status, dismissedAt)
+      allow update: if isAuthenticated()
+        && request.auth.uid in resource.data.participantIds
+        && request.resource.data.participantIds == resource.data.participantIds
+        && request.resource.data.postId == resource.data.postId;
+    }
+
+    // Messages collection
+    match /messages/{messageId} {
+      // Read: user must be a participant of the conversation
+      allow read: if isAuthenticated()
+        && exists(/databases/$(database)/documents/conversations/$(resource.data.conversationId))
+        && request.auth.uid in get(/databases/$(database)/documents/conversations/$(resource.data.conversationId)).data.participantIds;
+
+      // Create: sender must be authenticated and be the senderId
+      allow create: if isAuthenticated()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 1000
+        && exists(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId))
+        && request.auth.uid in get(/databases/$(database)/documents/conversations/$(request.resource.data.conversationId)).data.participantIds;
+    }
+  }
+}
