@@ -85,7 +85,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: 16),
                 Text(
                   AppStrings.appName,
-                  style: GoogleFonts.caveat(
+                  style: GoogleFonts.lora(
                     fontSize: 36,
                     fontWeight: FontWeight.w700,
                     color: AppColors.warmBrown,

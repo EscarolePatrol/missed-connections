@@ -54,7 +54,7 @@ class StickyNoteCard extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: GoogleFonts.caveat(
+                style: GoogleFonts.lora(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: AppColors.textPrimary,
@@ -65,7 +65,7 @@ class StickyNoteCard extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 body,
-                style: GoogleFonts.caveat(
+                style: GoogleFonts.lora(
                   fontSize: 16,
                   color: AppColors.textPrimary,
                   height: 1.3,
@@ -77,7 +77,7 @@ class StickyNoteCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   subtitle!,
-                  style: GoogleFonts.nunito(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     color: AppColors.textHint,
                   ),

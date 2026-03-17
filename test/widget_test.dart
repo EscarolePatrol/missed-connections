@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:missed_connections/core/utils/hash_utils.dart';
-import 'package:missed_connections/core/utils/validators.dart';
-import 'package:missed_connections/core/utils/word_filter.dart';
+import 'package:traces/core/utils/hash_utils.dart';
+import 'package:traces/core/utils/validators.dart';
+import 'package:traces/core/utils/word_filter.dart';
 
 void main() {
   group('HashUtils', () {

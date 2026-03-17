@@ -56,7 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onPressed: () => context.go('/map'),
                 child: Text(
                   'Skip',
-                  style: GoogleFonts.nunito(
+                  style: GoogleFonts.plusJakartaSans(
                     color: AppColors.textSecondary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -86,7 +86,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         const SizedBox(height: 40),
                         Text(
                           page.title,
-                          style: GoogleFonts.caveat(
+                          style: GoogleFonts.lora(
                             fontSize: 32,
                             fontWeight: FontWeight.w700,
                             color: AppColors.warmBrown,

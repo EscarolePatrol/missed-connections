@@ -9,8 +9,6 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/utils/word_filter.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../auth/domain/auth_providers.dart';
-import '../../map/domain/map_providers.dart';
-import '../domain/conversation.dart';
 import '../domain/message.dart';
 import '../domain/messaging_providers.dart';
 
@@ -71,76 +69,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     );
   }
 
-  void _showNotMyMatchDialog(Conversation conversation) {
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(
-          'Not your match?',
-          style: GoogleFonts.caveat(
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            color: AppColors.warmBrown,
-          ),
-        ),
-        content: Text(
-          "That's okay! Would you like to keep your note on the map so "
-          'someone else can find you, or remove it?',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          OutlinedButton.icon(
-            onPressed: () {
-              Navigator.pop(ctx);
-              _dismissConnection(conversation, deletePost: false);
-            },
-            icon: const Icon(Icons.refresh, size: 18),
-            label: const Text('Keep Note'),
-          ),
-          ElevatedButton.icon(
-            onPressed: () {
-              Navigator.pop(ctx);
-              _dismissConnection(conversation, deletePost: true);
-            },
-            icon: const Icon(Icons.delete_outline, size: 18),
-            label: const Text('Remove Note'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.error,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
-  Future<void> _dismissConnection(
-    Conversation conversation, {
-    required bool deletePost,
-  }) async {
-    final result =
-        await ref.read(messagingRepositoryProvider).dismissConnection(
-              conversationId: conversation.id,
-              postId: conversation.postId,
-              deletePost: deletePost,
-            );
-
-    if (!mounted) return;
-
-    result.fold(
-      (failure) => AppSnackbar.error(context, failure.message),
-      (_) {
-        final message = deletePost
-            ? 'Note removed. Good luck out there!'
-            : 'Note reactivated. Someone else might be your match!';
-        AppSnackbar.success(context, message);
-        context.go('/conversations');
-      },
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -176,35 +105,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   ),
                 ];
 
-                // Show "Not my match" only to post author
-                final conversation = conversationAsync.valueOrNull;
-                if (conversation != null && currentUserId != null) {
-                  final postAsync =
-                      ref.read(postDetailProvider(conversation.postId));
-                  final post = postAsync.valueOrNull;
-                  if (post != null && post.authorId == currentUserId) {
-                    items.insert(
-                      0,
-                      const PopupMenuItem(
-                        value: 'not_my_match',
-                        child: Text('Not My Match'),
-                      ),
-                    );
-                    items.insert(1, const PopupMenuDivider());
-                  }
-                }
-
                 return items;
               },
               onSelected: (value) {
-                if (value == 'not_my_match') {
-                  final conversation = conversationAsync.valueOrNull;
-                  if (conversation != null) {
-                    _showNotMyMatchDialog(conversation);
-                  }
-                } else {
-                  AppSnackbar.show(context, 'Action submitted.');
-                }
+                AppSnackbar.show(context, 'Action submitted.');
               },
             ),
         ],
@@ -219,7 +123,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               color: AppColors.surfaceVariant,
               child: Text(
                 'This connection has been closed.',
-                style: GoogleFonts.nunito(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   color: AppColors.textSecondary,
                   fontStyle: FontStyle.italic,
@@ -238,7 +142,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       padding: const EdgeInsets.all(48),
                       child: Text(
                         'Say hello! This is the start of your connection.',
-                        style: GoogleFonts.caveat(
+                        style: GoogleFonts.lora(
                           fontSize: 22,
                           color: AppColors.textSecondary,
                         ),
@@ -378,7 +282,7 @@ class _MessageBubble extends StatelessWidget {
             ),
             child: Text(
               message.text,
-              style: GoogleFonts.nunito(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 15,
                 color: AppColors.textPrimary,
               ),

@@ -1,6 +1,6 @@
 abstract final class AppStrings {
-  static const appName = 'Missed Connections';
-  static const appTagline = 'Leave a note. Find a connection.';
+  static const appName = 'Trace';
+  static const appTagline = 'Your world. Your story. Your map.';
 
   // Auth
   static const signIn = 'Sign In';
@@ -17,29 +17,14 @@ abstract final class AppStrings {
   // Map
   static const browseMap = 'Browse the Map';
   static const dropPin = 'Drop a Pin';
-  static const createNote = 'Create a Note';
+  static const writeMemory = 'Write a Memory';
 
-  // Post creation
-  static const pinLocation = 'Pin a Location';
-  static const writeNote = 'Write Your Note';
-  static const setVerification = 'Set a Verification';
-  static const previewNote = 'Preview Your Note';
-  static const description = 'Brief description';
-  static const story = 'Tell your story...';
-  static const verificationQuestion = 'Verification question';
-  static const verificationAnswer = 'Answer';
-  static const descriptionHint = 'e.g., "Coffee spill at Think Coffee, 3/1"';
-  static const storyHint =
-      'What happened? What would you say if you found them?';
-  static const questionHint = 'e.g., "What color was my scarf?"';
-  static const answerHint = 'The answer only they would know';
-
-  // Claim
-  static const claimConnection = 'I Think This Is Me';
-  static const answerQuestion = 'Answer the Question';
-  static const claimSuccess = "It's a match!";
-  static const claimFailed = "That's not quite right";
-  static const attemptsRemaining = 'attempts remaining';
+  // Pin creation
+  static const pinLocation = 'Tag a Location';
+  static const writeNote = 'Write Your Memory';
+  static const previewNote = 'Preview Your Trace';
+  static const memoryText = 'What happened here?';
+  static const memoryHint = 'Write your memory — a moment, a feeling, a story...';
 
   // Messaging
   static const conversations = 'Conversations';
@@ -51,13 +36,12 @@ abstract final class AppStrings {
   static const blockUser = 'Block User';
 
   // Empty states
-  static const emptyMap = 'No notes nearby.\nBe the first to drop one!';
-  static const emptyConversations =
-      'No connections yet.\nBrowse the map and claim one!';
+  static const emptyMap = 'No traces nearby.\nBe the first to leave one.';
+  static const emptyConversations = 'No conversations yet.';
 
   // Errors
   static const genericError = 'Something went wrong. Please try again.';
   static const networkError = 'No internet connection.';
   static const locationPermissionDenied =
-      'Location permission is needed to find notes near you.';
+      'Location permission is needed to find traces near you.';
 }

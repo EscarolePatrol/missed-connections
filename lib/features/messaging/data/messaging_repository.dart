@@ -74,43 +74,4 @@ class MessagingRepository {
     return Conversation.fromFirestore(doc);
   }
 
-  /// Dismiss a connection — the post author decides this isn't their match.
-  /// Closes the conversation and either reactivates or deletes the post.
-  Future<Either<Failure, void>> dismissConnection({
-    required String conversationId,
-    required String postId,
-    required bool deletePost,
-  }) async {
-    try {
-      final batch = _firestore.batch();
-
-      // Mark conversation as dismissed
-      batch.update(
-        _firestore.doc(FirestorePaths.conversation(conversationId)),
-        {
-          'status': 'dismissed',
-          'dismissedAt': FieldValue.serverTimestamp(),
-        },
-      );
-
-      if (deletePost) {
-        // Author chose to delete the post entirely
-        batch.update(
-          _firestore.doc(FirestorePaths.post(postId)),
-          {'status': 'deleted'},
-        );
-      } else {
-        // Reactivate the post so others can try claiming
-        batch.update(
-          _firestore.doc(FirestorePaths.post(postId)),
-          {'status': 'active'},
-        );
-      }
-
-      await batch.commit();
-      return const Right(null);
-    } catch (e) {
-      return Left(FirestoreFailure('Failed to dismiss connection: $e'));
-    }
-  }
 }

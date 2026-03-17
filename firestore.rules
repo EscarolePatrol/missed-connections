@@ -20,42 +20,66 @@ service cloud.firestore {
     match /users/{userId} {
       allow read: if isAuthenticated();
       allow create: if isOwner(userId);
-      allow update: if isOwner(userId);
+      // Owner can update profile fields; followingIds/followerIds also updated via follow operations
+      allow update: if isOwner(userId)
+        || (isAuthenticated() && (
+          // Allow arrayUnion/arrayRemove on followerIds when someone follows/unfollows you
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['followerIds', 'followingIds'])
+        ));
     }
 
-    // Posts collection
-    match /posts/{postId} {
-      // Only show non-deleted posts to readers
+    // Follows collection
+    match /follows/{followId} {
       allow read: if isAuthenticated();
       allow create: if isAuthenticated()
+        && request.resource.data.followerId == request.auth.uid;
+      allow delete: if isAuthenticated()
+        && resource.data.followerId == request.auth.uid;
+    }
+
+    // Pins collection
+    match /pins/{pinId} {
+      // Public pins visible to all authenticated users.
+      // Private pins visible only to their author.
+      // Friends pins visible to author (friend filtering done server-side in Phase 5).
+      allow read: if isAuthenticated() && (
+        resource.data.privacy == 'public' ||
+        resource.data.privacy == 'friends' ||
+        resource.data.authorId == request.auth.uid
+      );
+      allow create: if isAuthenticated()
         && request.resource.data.authorId == request.auth.uid
-        && request.resource.data.description is string
-        && request.resource.data.description.size() <= 200
-        && request.resource.data.story is string
-        && request.resource.data.story.size() <= 500
-        && request.resource.data.verificationQuestion is string
-        && request.resource.data.verificationAnswerHash is string;
-      // Author can update their own post (status changes, but not authorId)
+        && request.resource.data.memoryText is string
+        && request.resource.data.memoryText.size() <= 1000;
       allow update: if isAuthenticated()
         && resource.data.authorId == request.auth.uid
         && request.resource.data.authorId == resource.data.authorId;
+      allow delete: if isAuthenticated()
+        && resource.data.authorId == request.auth.uid;
 
       // Flags subcollection
       match /flags/{flagId} {
-        allow read: if false; // Only Cloud Functions read flags
+        allow read: if false;
         allow create: if isAuthenticated()
-          && request.auth.uid == flagId // One flag per user
+          && request.auth.uid == flagId
           && request.resource.data.flaggedBy == request.auth.uid;
       }
     }
 
-    // Claims collection — managed primarily by Cloud Functions
-    match /claims/{claimId} {
-      // Claimer can read their own claims
+    // Tag requests collection
+    match /tagRequests/{requestId} {
+      // Tagged user can read their own requests
       allow read: if isAuthenticated()
-        && resource.data.claimerId == request.auth.uid;
-      // Only Cloud Functions create/update claims
-      allow write: if false;
+        && request.auth.uid == resource.data.taggedUserId;
+      // Author creates requests for tagged friends
+      allow create: if isAuthenticated()
+        && request.resource.data.authorId == request.auth.uid;
+      // Tagged user can update status (accept / hide)
+      allow update: if isAuthenticated()
+        && request.auth.uid == resource.data.taggedUserId
+        && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status']);
     }
 
     // Conversations collection

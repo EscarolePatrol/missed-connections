@@ -33,11 +33,4 @@ abstract final class LocationUtils {
     return LatLng(lat2 * 180 / pi, lng2 * 180 / pi);
   }
 
-  /// Checks if a location is within NYC bounds.
-  static bool isInNYC(LatLng location) {
-    return location.latitude >= MapConstants.nycSouthWest.latitude &&
-        location.latitude <= MapConstants.nycNorthEast.latitude &&
-        location.longitude >= MapConstants.nycSouthWest.longitude &&
-        location.longitude <= MapConstants.nycNorthEast.longitude;
-  }
 }

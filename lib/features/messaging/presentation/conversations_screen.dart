@@ -51,7 +51,7 @@ class ConversationsScreen extends ConsumerWidget {
                     const SizedBox(height: 16),
                     Text(
                       AppStrings.emptyConversations,
-                      style: GoogleFonts.caveat(
+                      style: GoogleFonts.lora(
                         fontSize: 22,
                         color: AppColors.textSecondary,
                       ),
@@ -126,7 +126,7 @@ class _ConversationTile extends StatelessWidget {
       ),
       title: Text(
         'Connection',
-        style: GoogleFonts.nunito(
+        style: GoogleFonts.plusJakartaSans(
           fontWeight: FontWeight.w700,
           color: AppColors.textPrimary,
         ),

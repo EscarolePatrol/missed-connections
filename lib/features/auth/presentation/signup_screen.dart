@@ -75,7 +75,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 const SizedBox(height: 16),
                 Text(
                   'Create Account',
-                  style: GoogleFonts.caveat(
+                  style: GoogleFonts.lora(
                     fontSize: 34,
                     fontWeight: FontWeight.w700,
                     color: AppColors.warmBrown,

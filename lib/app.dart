@@ -5,8 +5,8 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/constants/app_strings.dart';
 
-class MissedConnectionsApp extends ConsumerWidget {
-  const MissedConnectionsApp({super.key});
+class TracesApp extends ConsumerWidget {
+  const TracesApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -25,7 +25,7 @@ abstract final class AppTheme {
         foregroundColor: AppColors.warmBrown,
         elevation: 0,
         centerTitle: true,
-        titleTextStyle: GoogleFonts.caveat(
+        titleTextStyle: GoogleFonts.lora(
           fontSize: 28,
           fontWeight: FontWeight.w700,
           color: AppColors.warmBrown,
@@ -39,7 +39,7 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: GoogleFonts.nunito(
+          textStyle: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
@@ -53,7 +53,7 @@ abstract final class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          textStyle: GoogleFonts.nunito(
+          textStyle: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
@@ -83,11 +83,11 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.error),
         ),
-        hintStyle: GoogleFonts.nunito(
+        hintStyle: GoogleFonts.plusJakartaSans(
           color: AppColors.textHint,
           fontSize: 14,
         ),
-        labelStyle: GoogleFonts.nunito(
+        labelStyle: GoogleFonts.plusJakartaSans(
           color: AppColors.textSecondary,
           fontSize: 14,
         ),
@@ -114,7 +114,7 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.warmBrown,
-        contentTextStyle: GoogleFonts.nunito(
+        contentTextStyle: GoogleFonts.plusJakartaSans(
           color: AppColors.parchment,
           fontSize: 14,
         ),
@@ -128,33 +128,33 @@ abstract final class AppTheme {
 
   static TextTheme get _textTheme {
     return TextTheme(
-      // Caveat for display / headline
-      displayLarge: GoogleFonts.caveat(
+      // Lora for display / headline
+      displayLarge: GoogleFonts.lora(
         fontSize: 40,
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
-      displayMedium: GoogleFonts.caveat(
+      displayMedium: GoogleFonts.lora(
         fontSize: 34,
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
-      displaySmall: GoogleFonts.caveat(
+      displaySmall: GoogleFonts.lora(
         fontSize: 28,
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
-      headlineLarge: GoogleFonts.caveat(
+      headlineLarge: GoogleFonts.lora(
         fontSize: 26,
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
-      headlineMedium: GoogleFonts.caveat(
+      headlineMedium: GoogleFonts.lora(
         fontSize: 22,
         fontWeight: FontWeight.w600,
         color: AppColors.textPrimary,
       ),
-      headlineSmall: GoogleFonts.caveat(
+      headlineSmall: GoogleFonts.lora(
         fontSize: 20,
         fontWeight: FontWeight.w600,
         color: AppColors.textPrimary,
@@ -175,33 +175,33 @@ abstract final class AppTheme {
         fontWeight: FontWeight.w500,
         color: AppColors.textPrimary,
       ),
-      // Nunito for body text
-      bodyLarge: GoogleFonts.nunito(
+      // Plus Jakarta Sans for body text
+      bodyLarge: GoogleFonts.plusJakartaSans(
         fontSize: 16,
         fontWeight: FontWeight.w400,
         color: AppColors.textPrimary,
       ),
-      bodyMedium: GoogleFonts.nunito(
+      bodyMedium: GoogleFonts.plusJakartaSans(
         fontSize: 14,
         fontWeight: FontWeight.w400,
         color: AppColors.textPrimary,
       ),
-      bodySmall: GoogleFonts.nunito(
+      bodySmall: GoogleFonts.plusJakartaSans(
         fontSize: 12,
         fontWeight: FontWeight.w400,
         color: AppColors.textSecondary,
       ),
-      labelLarge: GoogleFonts.nunito(
+      labelLarge: GoogleFonts.plusJakartaSans(
         fontSize: 14,
         fontWeight: FontWeight.w700,
         color: AppColors.textPrimary,
       ),
-      labelMedium: GoogleFonts.nunito(
+      labelMedium: GoogleFonts.plusJakartaSans(
         fontSize: 12,
         fontWeight: FontWeight.w600,
         color: AppColors.textSecondary,
       ),
-      labelSmall: GoogleFonts.nunito(
+      labelSmall: GoogleFonts.plusJakartaSans(
         fontSize: 10,
         fontWeight: FontWeight.w500,
         color: AppColors.textHint,

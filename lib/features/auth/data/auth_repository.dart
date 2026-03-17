@@ -59,10 +59,13 @@ class AuthRepository {
 
       // Create Firestore user document
       try {
+        final trimmedName = displayName.trim();
         final appUser = AppUser(
           id: user.uid,
-          displayName: displayName.trim(),
+          displayName: trimmedName,
           email: email.trim(),
+          username:
+              trimmedName.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), ''),
           createdAt: DateTime.now(),
         );
         await _firestore
@@ -111,11 +114,13 @@ class AuthRepository {
           appleCredential.familyName,
         ].where((n) => n != null).join(' ').trim();
 
+        final name =
+            displayName.isNotEmpty ? displayName : 'Anonymous';
         final appUser = AppUser(
           id: user.uid,
-          displayName:
-              displayName.isNotEmpty ? displayName : 'Anonymous',
+          displayName: name,
           email: user.email ?? '',
+          username: name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), ''),
           createdAt: DateTime.now(),
         );
         await _firestore
